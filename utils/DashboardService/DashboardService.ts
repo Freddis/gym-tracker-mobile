@@ -25,11 +25,14 @@ export class DashboardService {
       return null;
     }
     const historySize = 30;
-    const historyFrom = new Date(Date.now() - historySize * 24 * 60 * 60 * 1000);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const historyFrom = new Date(today);
+    historyFrom.setDate(historyFrom.getDate() - historySize);
     const from = new Date(calorieGoal.start);
     from.setHours(0, 0, 0, 0);
     const meals = await this.entryService.getEntries(this.db, user.id, {types: [EntryType.MEAL], date: from, limit: 10000});
-    const todayText = new Date().toDateString();
+    const todayText = today.toDateString();
     const todayMeals = meals.filter((x) => x.time.toDateString() === todayText).flatMap((x) => x.meal.food);
     const consumedCalories = this.foodUtility.getNutritionFacts(todayMeals);
     const map = new Map<string, MealAppEntry[]>();
@@ -43,15 +46,20 @@ export class DashboardService {
       date: new Date(date),
       value: this.foodUtility.getNutritionFacts(meals.flatMap((x) => x.meal.food)),
     }));
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const history = historyAll.filter((x) => x.date >= historyFrom && x.date < today);
-    const averageCalories = Math.round(history.reduce((acc, x) => acc + x.value.calories, 0) / history.length);
+    const historyBeforeToday = historyAll.filter((x) => x.date < today);
+    const history30Days = historyBeforeToday.filter((x) => x.date >= historyFrom);
+    const averageCalories30days = history30Days.length > 0
+      ? Math.round(history30Days.reduce((acc, x) => acc + x.value.calories, 0) / history30Days.length)
+      : 0;
+    const averageCalories = historyBeforeToday.length > 0
+      ? Math.round(historyBeforeToday.reduce((acc, x) => acc + x.value.calories, 0) / historyBeforeToday.length)
+      : 0;
     const result: AppCalorieGoalStats = {
       consumedCalories,
       averageCalories,
+      averageCalories30days,
       goal: calorieGoal,
-      history: history,
+      history: history30Days,
       size: historySize,
     };
     return result;

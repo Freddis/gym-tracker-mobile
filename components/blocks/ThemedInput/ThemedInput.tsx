@@ -1,4 +1,4 @@
-import {StyleSheet, TextInputProps, TextInput, KeyboardType} from 'react-native';
+import {StyleSheet, TextInputProps, TextInput, KeyboardTypeOptions} from 'react-native';
 import {useAppTheme} from '@/hooks/useAppTheme';
 import {Theme} from '@/types/Colors';
 import {FC} from 'react';
@@ -8,7 +8,7 @@ export type ThemedTextInputProps = TextInputProps & {
   type?: ColorType;
   hasError?: boolean
   variant?: 'on-surface'
-  keyboardType?: KeyboardType
+  keyboardType?: KeyboardTypeOptions
   selectTextOnFocus?: boolean
 };
 

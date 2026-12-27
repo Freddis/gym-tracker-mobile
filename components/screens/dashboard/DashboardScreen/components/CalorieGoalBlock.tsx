@@ -25,7 +25,7 @@ const roundUpToStep = (value: number, step: number): number => {
 };
 
 export const CalorieGoalBlock:FC<CalorieGoalProps> = (props) => {
-  const {consumedCalories, goal, history, size, averageCalories} = props.goal;
+  const {consumedCalories, goal, history, size, averageCalories30days, averageCalories} = props.goal;
   const theme = useAppTheme();
   const mode = useColorScheme();
   const [radius, setRadius] = useState(25);
@@ -128,7 +128,9 @@ export const CalorieGoalBlock:FC<CalorieGoalProps> = (props) => {
   };
 
   const deviation = averageCalories - goal.calories;
+  const deviation30days = averageCalories30days - goal.calories;
   const deviationPercentage = (deviation / goal.calories * 100).toFixed(1);
+  const deviation30daysPercentage = (deviation30days / goal.calories * 100).toFixed(1);
   const stackData = buildChart(historyWithoutToday, size, new Date(new Date().getTime() - 1000 * 60 * 60 * 24));
   const keyIndexes = getFirstLastAndMiddleIndexes(stackData.length, 3);
   for (const index of keyIndexes) {
@@ -227,6 +229,7 @@ export const CalorieGoalBlock:FC<CalorieGoalProps> = (props) => {
       </View>
       <View className="mt-s">
         <ThemedText>Deviation: {deviation.toFixed(0)} ({deviationPercentage}%)</ThemedText>
+        <ThemedText>Deviation 30 days: {deviation30days.toFixed(0)} ({deviation30daysPercentage}%)</ThemedText>
       </View>
     </View>
   </ThemedBlock>

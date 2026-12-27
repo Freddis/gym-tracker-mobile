@@ -1,5 +1,5 @@
 import {FC, Fragment, useState} from 'react';
-import {Pressable, View, StyleProp, ViewStyle} from 'react-native';
+import {Pressable, View, ViewStyle} from 'react-native';
 import {ThemedText} from '../ThemedText/ThemedText';
 import {ExerciseBlockProps} from './types/ExerciseBlockProps';
 import {ThemedIcon} from '../ThemedIcon/ThemedIcon';
@@ -22,11 +22,9 @@ export const ExerciseBlock: FC<ExerciseBlockProps> = (props) => {
     }
     setOpened(!opened);
   };
-  const style: StyleProp<ViewStyle> = {};
-  if (props.nested) {
-    style.borderRadius = 0;
-    style.boxShadow = undefined;
-  }
+  const style: ViewStyle = props.nested
+    ? {borderRadius: 0, boxShadow: undefined}
+    : {};
   return (
     <ThemedBlock style={style}>
       <Pressable onPress={onPress}>

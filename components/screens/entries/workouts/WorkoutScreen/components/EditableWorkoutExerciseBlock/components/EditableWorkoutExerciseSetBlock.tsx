@@ -57,9 +57,12 @@ export const EditableWorkoutExerciseSetBlock: FC<EditableWorkoutExerciseSetBlock
         return;
       }
     }
-    set.weight = validatedWeight.data ?? null;
-    set.reps = validatedReps.data ?? null;
-    set.finished = true;
+    const updatedSet = {
+      ...set,
+      weight: validatedWeight.data ?? null,
+      reps: validatedReps.data ?? null,
+      finished: true,
+    };
     await db.update(schema.workoutExerciseSets).set({
       updatedAt: new Date(),
       weight: validatedWeight.data,
@@ -73,9 +76,7 @@ export const EditableWorkoutExerciseSetBlock: FC<EditableWorkoutExerciseSetBlock
     }).where(
       eq(schema.workouts.id, set.workoutId)
     );
-    setSet({
-      ...set,
-    });
+    setSet(updatedSet);
     setWeightError(false);
     setRepsError(false);
     setFinished(!finished);

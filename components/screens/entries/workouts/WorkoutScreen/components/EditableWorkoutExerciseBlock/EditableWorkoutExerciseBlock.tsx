@@ -54,10 +54,6 @@ export const EditableWorkoutExerciseBlock: FC<EditableWorkoutExerciseBlockProps>
   // const [sets, setSets] = useState(workoutExercise.sets);
   const [db, schema] = useDrizzle();
   const [prevSets, setPrevSets] = useState<AppWorkoutExerciseSet[]>([]);
-  useEffect(() => {
-    loadSets();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   const loadSets = async () => {
     const prevSet = await db.query.workoutExerciseSets.findFirst({
       where: (t, op) => op.and(
@@ -82,6 +78,10 @@ export const EditableWorkoutExerciseBlock: FC<EditableWorkoutExerciseBlockProps>
     });
     setPrevSets(prevSets);
   };
+  useEffect(() => {
+    loadSets();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const addSet = async () => {
     const reps = [prevSets[sets.length]?.reps, sets[sets.length - 1]?.reps].find((x) => !!x) ?? 0;
     const weight = [prevSets[sets.length]?.weight, sets[sets.length - 1]?.weight].find((x) => !!x) ?? 0;

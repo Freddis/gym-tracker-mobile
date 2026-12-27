@@ -33,28 +33,28 @@ export default function TabLayout() {
         name="entries"
         options={{
           title: 'Entries',
-          tabBarIcon: ({color}) => <IconSymbol size={28} name="calendar" color={color} />,
+          tabBarIcon: ({color}) => <IconSymbol size={28} name="calendar" color={color as string} />,
         }}
       />
       <Tabs.Screen
         name="dashboard"
         options={{
           title: 'Dashboard',
-          tabBarIcon: ({color}) => <IconSymbol size={28} name="chart.bar.xaxis.ascending" color={color} />,
+          tabBarIcon: ({color}) => <IconSymbol size={28} name="chart.bar.xaxis.ascending" color={color as string} />,
         }}
       />
       <Tabs.Screen
         name="exercises"
         options={{
           title: 'Execises',
-          tabBarIcon: ({color}) => <IconSymbol size={28} name="dumbbell.fill" color={color} />,
+          tabBarIcon: ({color}) => <IconSymbol size={28} name="dumbbell.fill" color={color as string} />,
         }}
       />
        <Tabs.Screen
         name="settings/settings"
         options={{
           title: 'Settings',
-          tabBarIcon: ({color}) => <IconSymbol size={28} name="gear" color={color} />,
+          tabBarIcon: ({color}) => <IconSymbol size={28} name="gear" color={color as string} />,
         }}
       />
     </Tabs>

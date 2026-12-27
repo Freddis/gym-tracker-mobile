@@ -156,10 +156,8 @@ export const ImageUploadButton: FC<ImageUploadButtonProps> = (props) => {
           {src && (
             <ThemedImage
               source={{uri: src}}
+              className="h-full w-full"
               style={{
-                height: '100%',
-                width: '100%',
-                // resizeMode: 'cover',
                 borderRadius: theme.borderRadiusS,
               }}
             />

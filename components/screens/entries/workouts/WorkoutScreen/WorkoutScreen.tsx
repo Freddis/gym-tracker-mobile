@@ -2,7 +2,7 @@ import {View, KeyboardAvoidingView, Platform, ScrollView} from 'react-native';
 import {ThemedText} from '@/components/blocks/ThemedText/ThemedText';
 import {ThemedView} from '@/components/blocks/ThemedView/ThemedView';
 import {Stack, useLocalSearchParams, useRouter} from 'expo-router';
-import {FC, useEffect, useMemo, useRef, useState} from 'react';
+import {ComponentRef, FC, useEffect, useMemo, useRef, useState} from 'react';
 import {useDrizzle} from '@/utils/drizzle';
 import {useAuth} from '@/components/providers/AuthProvider/useAuth';
 import {eq} from 'drizzle-orm';
@@ -47,7 +47,7 @@ export const WorkoutScreen: FC = () => {
   }, [entryAtom]);
   const exercisesAtoms = useAtomValue(exercisesSplitAtom);
 
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const auth = useAuth();
   const user = auth.user;
   if (!user) {
@@ -57,6 +57,11 @@ export const WorkoutScreen: FC = () => {
   const router = useRouter();
   const [db, schema] = useDrizzle();
   const workout = entry.workout;
+  const addExerciseToWorkout = async (exerciseId: string) => {
+    const updated = await workoutService.addExerciseToWorkout(entry, exerciseId);
+    setEntry(updated);
+  };
+
   useEffect(() => {
     const validatedExerciseId = string().safeParse(params.exerciseId);
     if (!workout || !validatedExerciseId.success) {
@@ -65,11 +70,6 @@ export const WorkoutScreen: FC = () => {
     addExerciseToWorkout(validatedExerciseId.data);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.exerciseId]);
-
-  const addExerciseToWorkout = async (exerciseId: string) => {
-    const updated = await workoutService.addExerciseToWorkout(entry, exerciseId);
-    setEntry(updated);
-  };
 
   const addExercise = async () => {
     router.navigate({

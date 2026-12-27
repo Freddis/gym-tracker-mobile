@@ -104,7 +104,7 @@ export const usePathDataProcessing = (geoData: AppPathDataPoint[], start: Date, 
     };
     const result: ProcessedPathData = {chunks, center, elevationGain, minSpeed, maxSpeed, bounds};
     return result;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
   }, deps);
   return result;
 };

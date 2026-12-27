@@ -14,10 +14,6 @@ export const AuthProvider: FC<{children: ReactNode | ReactNode[]}> = (props) => 
   const userKey = 'user';
   const [doneLoading, setDoneLoading] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
-  useEffect(() => {
-    loadUser();
-  }, []);
-
   const loadUser = async () => {
     const user = await getItemAsync(userKey);
     setDoneLoading(true);
@@ -35,13 +31,16 @@ export const AuthProvider: FC<{children: ReactNode | ReactNode[]}> = (props) => 
       setUser(result.data);
     }
   };
+  useEffect(() => {
+    loadUser();
+  }, []);
   if (!doneLoading) {
     return null;
   }
   const getClientConfig = (user: AuthUser | null): Config<ClientOptions> => {
     const authHeader = user ? 'Bearer ' + user.jwt : 'nothing';
     const isSimulator = !Device.isDevice;
-    const baseUrl = isSimulator ? 'http://192.168.0.16:3333/api' : 'https://gym.alex-sarychev.com/api';
+    const baseUrl = isSimulator ? 'http://192.168.0.16:3333/api' : 'https://discipline.alex-sarychev.com/api';
     const options: Config<ClientOptions> = {
       responseType: 'json',
       baseURL: baseUrl,

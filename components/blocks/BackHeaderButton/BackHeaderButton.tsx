@@ -8,7 +8,7 @@ export const BackHeaderButton: FC = () => {
   const router = useRouter();
   const theme = useAppTheme();
   return (
-  <Pressable hitSlop={10} onPress={router.back}>
+  <Pressable hitSlop={10} onPress={() => router.back()}>
     <ThemedIcon name="chevron.left" size={24} color={theme.text} />
   </Pressable>
   );

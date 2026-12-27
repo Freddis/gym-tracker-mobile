@@ -160,5 +160,6 @@ module.exports = defineConfig([expo, {
     // React
     'react/jsx-uses-react': 'error',
     'react/jsx-indent-props': 'off',
+    'react-hooks/set-state-in-effect': 'off',
   },
 }]);

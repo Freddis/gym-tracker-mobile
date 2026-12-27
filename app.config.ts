@@ -54,9 +54,6 @@ const config: ExpoConfig = {
       },
     ],
     [
-      'react-native-maps',
-    ],
-    [
       'expo-image-picker',
       {
         photosPermission: 'The app accesses your photos to let you share them with your followers.',
@@ -118,6 +115,8 @@ const config: ExpoConfig = {
     ],
     'expo-font',
     'expo-web-browser',
+    '@react-native-community/datetimepicker',
+    'expo-status-bar',
   ],
   experiments: {
     typedRoutes: true,
