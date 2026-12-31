@@ -5,12 +5,20 @@ import WheelPickerFeedback from '@quidone/react-native-wheel-picker-feedback';
 import {AppPickerItem} from './type/AppPickerItem';
 
 const VirtualizedWheelPicker = withVirtualized(WheelPicker);
-const NativeWindWheelPicker = styled(VirtualizedWheelPicker, {
+const NativeWindVirtualizedWheelPicker = styled(VirtualizedWheelPicker, {
   className: 'style',
   overlayItemClassName: 'overlayItemStyle',
   itemTextClassName: 'itemTextStyle',
   contentContainerClassName: 'contentContainerStyle',
 });
+const NativeWindWheelPicker = styled(WheelPicker, {
+  className: 'style',
+  overlayItemClassName: 'overlayItemStyle',
+  itemTextClassName: 'itemTextStyle',
+  contentContainerClassName: 'contentContainerStyle',
+});
+// Virtualized short lists can show blank rows, so only long lists are virtualized.
+const maxNonVirtualizedItems = 100;
 interface AppWheelPickerProps<T, > {
   data: AppPickerItem<T>[];
   value: T;
@@ -18,8 +26,9 @@ interface AppWheelPickerProps<T, > {
 }
 
 export const AppWheelPicker = <T, >(props: AppWheelPickerProps<T>) => {
+  const Picker = props.data.length > maxNonVirtualizedItems ? NativeWindVirtualizedWheelPicker : NativeWindWheelPicker;
   return (
-  <NativeWindWheelPicker
+  <Picker
     className="w-full"
     itemTextClassName="text-on-main"
     overlayItemClassName="bg-accent"

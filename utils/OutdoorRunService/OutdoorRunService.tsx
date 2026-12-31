@@ -100,7 +100,7 @@ export class OutdoorRunService implements IEntryService<EntryType.OUTDOOR_RUN> {
       outdoorRun: {
         ...entry.outdoorRun,
         geoData: entry.outdoorRun.geoData?.map(this.pathUtility.toPathPoint) ?? [],
-        heartRateData: entry.outdoorRun.heartRateData?.map((x) => [x.heartRate, x.timestamp]) ?? [],
+        heartRateData: entry.outdoorRun.heartRateData?.map((x) => [Math.round(x.heartRate), x.timestamp]) ?? [],
       },
     };
     return data;
@@ -235,7 +235,7 @@ export class OutdoorRunService implements IEntryService<EntryType.OUTDOOR_RUN> {
       return {
         outdoorRunId: outdoorRunRow.id,
         timestamp: hr.startDate.getTime() - workout.startDate.getTime(),
-        heartRate: hr.quantity,
+        heartRate: Math.round(hr.quantity),
       };
     });
 

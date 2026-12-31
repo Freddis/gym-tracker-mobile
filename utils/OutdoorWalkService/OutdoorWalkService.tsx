@@ -89,7 +89,7 @@ export class OutdoorWalkService implements IEntryService<EntryType.OUTDOOR_WALK>
 
   getUpsertDto(entry: OutdoorWalkAppEntry, dto: PostEntryUpsertDto): OutdoorWalkEntryUpsertDto {
     const geoData = entry.outdoorWalk.geoData?.map(this.pathUtility.toPathPoint) ?? [];
-    const heartRateData: HeartRatePoint[] = entry.outdoorWalk.heartRateData?.map((x) => [x.heartRate, x.timestamp]) ?? [];
+    const heartRateData: HeartRatePoint[] = entry.outdoorWalk.heartRateData?.map((x) => [Math.round(x.heartRate), x.timestamp]) ?? [];
     const data: OutdoorWalkEntryUpsertDto = {
       ...dto,
       type: 'OutdoorWalk',
@@ -223,7 +223,7 @@ export class OutdoorWalkService implements IEntryService<EntryType.OUTDOOR_WALK>
       return {
         outdoorWalkId: outdoorWalkRow.id,
         timestamp: hr.startDate.getTime() - workout.startDate.getTime(),
-        heartRate: hr.quantity,
+        heartRate: Math.round(hr.quantity),
       };
     });
     // for (const heartRateDataItem of heartRateData) {
